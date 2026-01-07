@@ -35,6 +35,26 @@ namespace Bootify.ViewModels
             }
         }
 
+        public bool SendEmailOnBoot
+        {
+            get => _settings.SendEmailOnBoot;
+            set
+            {
+                _settings.SendEmailOnBoot = value;
+                OnPropertyChanged();
+            }
+        }
+
+        public bool SendEmailOnManualLaunch
+        {
+            get => _settings.SendEmailOnManualLaunch;
+            set
+            {
+                _settings.SendEmailOnManualLaunch = value;
+                OnPropertyChanged();
+            }
+        }
+
         public string Emails
         {
             get => string.Join(", ", _settings.EmailRecipients);
