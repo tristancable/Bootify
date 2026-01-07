@@ -9,11 +9,13 @@ namespace Bootify.ViewModels
     public class MainViewModel : INotifyPropertyChanged
     {
         private readonly SettingsService _settingsService = new();
+        private readonly StartupService _startupService = new();
         private AppSettings _settings;
 
         public MainViewModel()
         {
             _settings = _settingsService.Load();
+            _settings.RunOnStartup = _startupService.IsEnabled();
             SaveCommand = new RelayCommand(Save);
         }
 
@@ -23,6 +25,12 @@ namespace Bootify.ViewModels
             set
             {
                 _settings.RunOnStartup = value;
+
+                if (value)
+                    _startupService.Enable();
+                else
+                    _startupService.Disable();
+
                 OnPropertyChanged();
             }
         }
